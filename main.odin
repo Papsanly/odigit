@@ -1,7 +1,13 @@
 package odigit
 
+import "core:math/rand"
+import rl "vendor:raylib"
+
 IMAGE_WIDTH :: 28
 IMAGE_HEIGHT :: 28
+WINDOW_WIDTH :: 800
+WINDOW_HEIGHT :: 800
+TRAIN_IMAGES_COUNT :: 60_000
 
 Image :: [IMAGE_HEIGHT][IMAGE_WIDTH]byte
 
@@ -36,5 +42,38 @@ load_mnist :: proc($prefix: string, $N: u32be) -> (^Images(N), ^Labels(N)) {
 }
 
 main :: proc() {
-	train_images, train_labels := load_mnist("train", 60_000)
+	train_images, train_labels := load_mnist("train", TRAIN_IMAGES_COUNT)
+
+	rl.SetConfigFlags({.VSYNC_HINT, .WINDOW_HIGHDPI, .MSAA_4X_HINT})
+	rl.InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "mnist")
+
+	index := rand.int_range(0, TRAIN_IMAGES_COUNT)
+	image := &train_images.data[index]
+	label := train_labels.data[index]
+
+	texture := rl.LoadTextureFromImage(
+		{image, IMAGE_WIDTH, IMAGE_HEIGHT, 1, .UNCOMPRESSED_GRAYSCALE},
+	)
+
+	for !rl.WindowShouldClose() {
+		if rl.IsKeyPressed(.SPACE) {
+			index = rand.int_range(0, TRAIN_IMAGES_COUNT)
+			image = &train_images.data[index]
+			label = train_labels.data[index]
+			rl.UpdateTexture(texture, image)
+		}
+
+		rl.BeginDrawing()
+		rl.ClearBackground(rl.BLACK)
+		rl.DrawTexturePro(
+			texture,
+			{0, 0, IMAGE_WIDTH, IMAGE_HEIGHT},
+			{0, 0, WINDOW_WIDTH, WINDOW_HEIGHT},
+			{0, 0},
+			0,
+			rl.WHITE,
+		)
+		rl.DrawTextCodepoint(rl.GetFontDefault(), '0' + rune(label), {10, 10}, 40, rl.WHITE)
+		rl.EndDrawing()
+	}
 }

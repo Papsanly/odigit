@@ -3,7 +3,7 @@
 ## plan
 
 - [x] data fetching and processing
-- [ ] visualize: mnist examples with labels
+- [x] visualize: mnist examples with labels
 - [ ] neural net forward pass
 - [ ] backward pass
 - [ ] training loop
