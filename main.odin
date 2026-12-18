@@ -5,7 +5,7 @@ import rl "vendor:raylib"
 
 IMAGE_WIDTH :: 28
 IMAGE_HEIGHT :: 28
-WINDOW_WIDTH :: 800
+WINDOW_WIDTH :: 1000
 WINDOW_HEIGHT :: 800
 TRAIN_IMAGES_COUNT :: 60_000
 
@@ -65,11 +65,12 @@ main :: proc() {
 
 		rl.BeginDrawing()
 		rl.ClearBackground(rl.BLACK)
+		side := f32(min(WINDOW_WIDTH, WINDOW_HEIGHT))
 		rl.DrawTexturePro(
 			texture,
 			{0, 0, IMAGE_WIDTH, IMAGE_HEIGHT},
-			{0, 0, WINDOW_WIDTH, WINDOW_HEIGHT},
-			{0, 0},
+			{WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, side, side},
+			{side / 2, side / 2},
 			0,
 			rl.WHITE,
 		)
