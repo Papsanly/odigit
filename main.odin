@@ -50,7 +50,7 @@ load_mnist :: proc($prefix: string, $N: u32be) -> (^Images(N), ^Labels(N)) {
 }
 
 update_sample :: proc(app: ^App) {
-	index := rand.int_range(0, len(app.images.data))
+	index := rand.int_max(len(app.images.data))
 	image := &app.images.data[index]
 	label := app.labels.data[index]
 	fmt.bprintf(app.text_buf[:], "Label: %v\nIndex: %v\x00", label, index)
