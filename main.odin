@@ -12,7 +12,7 @@ TRAIN_DATASET_SIZE :: 60_000
 
 Image :: [IMAGE_HEIGHT][IMAGE_WIDTH]byte
 
-Images :: struct($N: u32be) {
+Images :: struct($N: int) {
 	magic:  u32be,
 	count:  u32be,
 	height: u32be,
@@ -20,7 +20,7 @@ Images :: struct($N: u32be) {
 	data:   [N]Image,
 }
 
-Labels :: struct($N: u32be) {
+Labels :: struct($N: int) {
 	magic: u32be,
 	count: u32be,
 	data:  [N]byte,
@@ -33,7 +33,7 @@ App :: struct {
 	text_buf: [256]byte,
 }
 
-load_mnist :: proc($prefix: string, $N: u32be) -> (^Images(N), ^Labels(N)) {
+load_mnist :: proc($prefix: string, $N: int) -> (^Images(N), ^Labels(N)) {
 	images_file := #load("data/" + prefix + "-images.idx3-ubyte", []Images(N))
 	labels_file := #load("data/" + prefix + "-labels.idx1-ubyte", []Labels(N))
 	assert(len(images_file) == 1)
@@ -44,8 +44,8 @@ load_mnist :: proc($prefix: string, $N: u32be) -> (^Images(N), ^Labels(N)) {
 	assert(labels.magic == 2049)
 	assert(images.width == IMAGE_WIDTH)
 	assert(images.height == IMAGE_HEIGHT)
-	assert(images.count == N)
-	assert(labels.count == N)
+	assert(int(images.count) == N)
+	assert(int(labels.count) == N)
 	return images, labels
 }
 
