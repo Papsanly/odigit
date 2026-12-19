@@ -60,14 +60,10 @@ update_sample :: proc(app: ^App) {
 draw :: proc(app: ^App) {
 	w, h := f32(rl.GetScreenWidth()), f32(rl.GetScreenHeight())
 	side := min(w, h)
-	rl.DrawTexturePro(
-		app.texture,
-		{0, 0, IMAGE_WIDTH, IMAGE_HEIGHT},
-		{WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, side, side},
-		{side / 2, side / 2},
-		0,
-		rl.WHITE,
-	)
+	src := rl.Rectangle{0, 0, IMAGE_WIDTH, IMAGE_HEIGHT}
+	dst := rl.Rectangle{WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2, side, side}
+	origin := rl.Vector2{side / 2, side / 2}
+	rl.DrawTexturePro(app.texture, src, dst, origin, 0, rl.WHITE)
 	rl.DrawText(cstring(&app.text_buf[0]), 10, 10, 25, rl.WHITE)
 }
 
